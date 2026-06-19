@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusDeck by Justin Santosh | Tailwind Dashboard UI</title>
+    <script>
+      window.tailwind = {
+        config: {
+          darkMode: "class",
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --page: rgb(246 248 250);
+        --surface: rgb(255 255 255 / 0.9);
+        --surface-strong: rgb(235 241 245);
+        --text: rgb(10 15 23);
+        --muted: rgb(71 85 105);
+        --subtle: rgb(100 116 139);
+        --border: rgb(15 23 42 / 0.12);
+        --shadow: rgb(15 23 42 / 0.16);
+        --accent-soft: rgb(16 185 129 / 0.14);
+        --accent-blue: rgb(14 165 233 / 0.14);
+      }
+
+      html.dark {
+        --page: rgb(4 7 12);
+        --surface: rgb(13 18 28 / 0.86);
+        --surface-strong: rgb(9 14 23);
+        --text: rgb(248 250 252);
+        --muted: rgb(203 213 225);
+        --subtle: rgb(148 163 184);
+        --border: rgb(255 255 255 / 0.12);
+        --shadow: rgb(0 0 0 / 0.55);
+        --accent-soft: rgb(16 185 129 / 0.2);
+        --accent-blue: rgb(14 165 233 / 0.18);
+      }
+
+      .theme-page {
+        background:
+          radial-gradient(circle at top left, var(--accent-soft), transparent 32rem),
+          radial-gradient(circle at 80% 16%, var(--accent-blue), transparent 30rem),
+          linear-gradient(135deg, var(--page), var(--surface-strong) 52%, var(--page));
+        color: var(--text);
+      }
+      .theme-surface { background-color: var(--surface); border-color: var(--border); }
+      .theme-band { background-color: var(--surface-strong); }
+      .theme-text { color: var(--text); }
+      .theme-muted { color: var(--muted); }
+      .theme-subtle { color: var(--subtle); }
+      .theme-border { border-color: var(--border); }
+      .theme-shadow { box-shadow: 0 24px 48px -20px var(--shadow); }
+      .glass-line { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); }
+      .theme-cta { background-color: var(--text); color: var(--page); }
+      .theme-icon-dark { display: none; }
+      html.dark .theme-icon-light { display: none; }
+      html.dark .theme-icon-dark { display: block; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="theme-page font-sans antialiased transition-colors duration-300">
+    <main class="min-h-screen">
+      <section class="theme-surface glass-line border-b backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
+          <a href="#" class="flex items-center gap-3 font-bold">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-500/20">
+              <i data-lucide="layers-3" class="h-5 w-5"></i>
+            </span>
+            <span>FocusDeck</span>
+          </a>
+          <div class="flex items-center gap-2">
+            <button
+              id="themeToggle"
+              type="button"
+              class="theme-surface theme-muted grid h-10 w-10 place-items-center rounded-lg border transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              aria-label="Toggle theme"
+              title="Toggle theme"
+            >
+              <i data-lucide="moon" class="theme-icon-light h-5 w-5"></i>
+              <i data-lucide="sun" class="theme-icon-dark h-5 w-5"></i>
+            </button>
+            <a
+              href="#work"
+              class="theme-cta rounded-lg px-4 py-2 text-sm font-semibold transition hover:opacity-85 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              View Work
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8 lg:py-16">
+        <div class="flex flex-col justify-center">
+          <p class="text-sm font-semibold uppercase tracking-wide text-emerald-300">Designed and built by Justin Santosh</p>
+          <h1 class="theme-text mt-4 max-w-xl text-4xl font-extrabold leading-tight sm:text-5xl">
+            A polished productivity dashboard made with Tailwind CSS.
+          </h1>
+          <p class="theme-muted mt-5 max-w-xl text-base leading-7">
+            FocusDeck is a responsive front-end interface that combines glass-style panels, crisp metrics, light and dark themes, and clean dashboard sections into one portfolio-ready project.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#work"
+              class="rounded-lg bg-emerald-400 px-5 py-3 text-sm font-bold text-zinc-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              Explore Interface
+            </a>
+            <a
+              href="#details"
+              class="theme-border theme-text rounded-lg border px-5 py-3 text-sm font-bold transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              Project Details
+            </a>
+          </div>
+        </div>
+
+        <div id="work" class="theme-surface theme-shadow glass-line rounded-lg border p-4 backdrop-blur-xl">
+          <div class="theme-border overflow-hidden rounded-lg border">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+              alt="Modern workspace representing the FocusDeck dashboard interface"
+              class="h-52 w-full object-cover sm:h-64"
+            />
+          </div>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-3">
+            <article class="theme-border rounded-lg border bg-white/5 p-4">
+              <div class="flex items-center justify-between">
+                <span class="theme-subtle text-sm font-semibold">Tasks</span>
+                <i data-lucide="check-circle-2" class="h-5 w-5 text-emerald-600"></i>
+              </div>
+              <p class="mt-3 text-3xl font-extrabold">18</p>
+              <p class="theme-subtle mt-1 text-sm">planned for the week</p>
+            </article>
+            <article class="theme-border rounded-lg border bg-white/5 p-4">
+              <div class="flex items-center justify-between">
+                <span class="theme-subtle text-sm font-semibold">Focus</span>
+                <i data-lucide="timer" class="h-5 w-5 text-sky-600"></i>
+              </div>
+              <p class="mt-3 text-3xl font-extrabold">42h</p>
+              <p class="theme-subtle mt-1 text-sm">focused build time</p>
+            </article>
+            <article class="theme-border rounded-lg border bg-white/5 p-4">
+              <div class="flex items-center justify-between">
+                <span class="theme-subtle text-sm font-semibold">Quality</span>
+                <i data-lucide="sparkles" class="h-5 w-5 text-amber-500"></i>
+              </div>
+              <p class="mt-3 text-3xl font-extrabold">96%</p>
+              <p class="theme-subtle mt-1 text-sm">interface polish</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" class="theme-band theme-border border-y py-14">
+        <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-wide text-emerald-500">Interface details</p>
+              <h2 class="theme-text mt-2 max-w-2xl text-3xl font-extrabold">A dashboard layout shaped for clarity and presentation.</h2>
+            </div>
+            <div class="theme-surface theme-border rounded-lg border px-4 py-3">
+              <p class="theme-subtle text-xs font-semibold uppercase tracking-wide">Author</p>
+              <p class="theme-text mt-1 text-sm font-bold">Responsive, polished, portfolio-ready</p>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="theme-surface glass-line group rounded-lg border p-5 shadow-sm transition hover:-translate-y-1 hover:border-emerald-400/60 hover:shadow-xl">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-emerald-400/15">
+              <i data-lucide="layout-dashboard" class="h-6 w-6 text-emerald-500"></i>
+            </span>
+            <h2 class="mt-4 text-lg font-bold">Dashboard Cards</h2>
+            <p class="theme-muted mt-2 text-sm leading-6">Custom metric panels, balanced spacing, and responsive grid behavior.</p>
+          </article>
+          <article class="theme-surface glass-line group rounded-lg border p-5 shadow-sm transition hover:-translate-y-1 hover:border-sky-400/60 hover:shadow-xl">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-sky-400/15">
+              <i data-lucide="moon-star" class="h-6 w-6 text-sky-500"></i>
+            </span>
+            <h2 class="mt-4 text-lg font-bold">Theme Toggle</h2>
+            <p class="theme-muted mt-2 text-sm leading-6">Persistent light and dark modes with clear icon states.</p>
+          </article>
+          <article class="theme-surface glass-line group rounded-lg border p-5 shadow-sm transition hover:-translate-y-1 hover:border-rose-400/60 hover:shadow-xl">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-rose-400/15">
+              <i data-lucide="smartphone" class="h-6 w-6 text-rose-500"></i>
+            </span>
+            <h2 class="mt-4 text-lg font-bold">Responsive Layout</h2>
+            <p class="theme-muted mt-2 text-sm leading-6">Designed to stay readable and stable from mobile to desktop.</p>
+          </article>
+          <article class="theme-surface glass-line group rounded-lg border p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-xl">
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-violet-400/15">
+              <i data-lucide="badge-check" class="h-6 w-6 text-violet-500"></i>
+            </span>
+            <h2 class="mt-4 text-lg font-bold">Portfolio Ready</h2>
+            <p class="theme-muted mt-2 text-sm leading-6">Original layout, personal branding, and a professional finish.</p>
+          </article>
+          </div>
+
+          <div class="mt-5">
+            <article class="theme-surface glass-line theme-shadow rounded-lg border p-6">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="theme-subtle text-sm font-semibold uppercase tracking-wide">Design system</p>
+                  <h2 class="theme-text mt-2 text-2xl font-extrabold">A clean Tailwind build with practical UI decisions.</h2>
+                </div>
+                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-emerald-400 text-zinc-950">
+                  <i data-lucide="wand-sparkles" class="h-6 w-6"></i>
+                </span>
+              </div>
+              <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                <div class="theme-border rounded-lg border p-4">
+                  <p class="text-2xl font-extrabold">8px</p>
+                  <p class="theme-subtle mt-1 text-sm">consistent radius</p>
+                </div>
+                <div class="theme-border rounded-lg border p-4">
+                  <p class="text-2xl font-extrabold">2</p>
+                  <p class="theme-subtle mt-1 text-sm">theme modes</p>
+                </div>
+                <div class="theme-border rounded-lg border p-4">
+                  <p class="text-2xl font-extrabold">100%</p>
+                  <p class="theme-subtle mt-1 text-sm">responsive layout</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("theme") || "dark";
+
+      if (savedTheme === "light") {
+        root.classList.remove("dark");
+      } else {
+        root.classList.add("dark");
+      }
+
+      toggle.addEventListener("click", () => {
+        root.classList.toggle("dark");
+        localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+      });
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
